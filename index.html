@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Engenharia Social — O elo mais fraco é humano</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ICONES -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================================================
+   CORES
+========================================================= */
+
+:root{
+    --bg:#050816;
+    --card:#0c1224;
+    --blue:#00bfff;
+    --blue2:#005eff;
+    --aqua:#35ffd0;
+    --text:#dce7ff;
+    --glass:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.12);
+}
+
+/* =========================================================
+   PARTICULAS
+========================================================= */
+
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.particles span{
+    position:absolute;
+    display:block;
+    width:4px;
+    height:4px;
+    background:var(--blue);
+    border-radius:50%;
+    box-shadow:0 0 10px var(--blue);
+    animation:float 15s linear infinite;
+    opacity:0.5;
+}
+
+.particles span:nth-child(1){left:10%;animation-duration:10s;top:100%;}
+.particles span:nth-child(2){left:30%;animation-duration:18s;top:100%;}
+.particles span:nth-child(3){left:50%;animation-duration:12s;top:100%;}
+.particles span:nth-child(4){left:70%;animation-duration:20s;top:100%;}
+.particles span:nth-child(5){left:90%;animation-duration:15s;top:100%;}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:999;
+    width:100%;
+    backdrop-filter:blur(14px);
+    background:rgba(5,8,22,0.8);
+    border-bottom:1px solid var(--border);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-family:'Orbitron',sans-serif;
+    font-size:1.3rem;
+    color:var(--aqua);
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    transition:0.3s;
+    font-size:0.95rem;
+}
+
+nav a:hover{
+    color:var(--blue);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top left, rgba(0,191,255,0.2), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(53,255,208,0.15), transparent 40%);
+}
+
+.hero-content{
+    max-width:900px;
+    z-index:1;
+}
+
+.hero h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+    background:linear-gradient(to right,var(--blue),white,var(--aqua));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    color:var(--text);
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.students{
+    margin-top:25px;
+    color:var(--aqua);
+    font-weight:600;
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    font-family:'Orbitron',sans-serif;
+    font-size:2.5rem;
+    margin-bottom:50px;
+    text-align:center;
+    color:white;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(14px);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        135deg,
+        rgba(0,191,255,0.08),
+        rgba(53,255,208,0.06)
+    );
+    opacity:0;
+    transition:0.4s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:var(--blue);
+    box-shadow:0 0 30px rgba(0,191,255,0.25);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:white;
+}
+
+.card p{
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* =========================================================
+   PASSOS
+========================================================= */
+
+.step-number{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--blue2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    font-weight:bold;
+    font-size:1.2rem;
+    box-shadow:0 0 20px rgba(0,191,255,0.5);
+}
+
+.icon{
+    font-size:2rem;
+    color:var(--aqua);
+    margin-bottom:20px;
+}
+
+/* =========================================================
+   CARD DE NOTÍCIA
+========================================================= */
+
+.news-card{
+    background:linear-gradient(
+        135deg,
+        rgba(0,191,255,0.1),
+        rgba(53,255,208,0.06)
+    );
+    border:1px solid rgba(0,191,255,0.3);
+}
+
+.news-year{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:30px;
+    background:var(--aqua);
+    color:black;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* =========================================================
+   FONTES
+========================================================= */
+
+.sources{
+    text-align:center;
+}
+
+.sources a{
+    display:inline-block;
+    margin:10px;
+    color:var(--blue);
+    text-decoration:none;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.sources a:hover{
+    color:var(--aqua);
+    transform:translateY(-3px);
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    color:var(--text);
+    background:#040612;
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    nav ul{
+        gap:12px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARTICULAS -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-container">
+
+        <div class="logo">
+            CYBER PROJECT
+        </div>
+
+        <ul>
+            <li><a href="#sobre">O que é</a></li>
+            <li><a href="#funciona">Como funciona</a></li>
+            <li><a href="#noticia">Exemplo real</a></li>
+            <li><a href="#protecao">Proteção</a></li>
+            <li><a href="#fontes">Fontes</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            ENGENHARIA SOCIAL
+        </h1>
+
+        <p>
+            A Engenharia Social é uma das ameaças digitais mais perigosas da atualidade.
+            Em vez de atacar apenas sistemas e computadores, os criminosos manipulam pessoas
+            para conseguir informações confidenciais, explorar emoções e aplicar golpes.
+            Por isso, o elo mais fraco da segurança digital muitas vezes é o próprio ser humano.
+        </p>
+
+        <div class="students">
+            Integrantes: Gustavo e Gabriel
+        </div>
+
+    </div>
+
+</section>
+
+<!-- O QUE É -->
+<section id="sobre">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            O que é
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>
+                    Definição
+                </h3>
+
+                <p>
+                    A Engenharia Social é uma técnica usada por criminosos digitais
+                    para manipular pessoas e conseguir informações importantes,
+                    como senhas, códigos bancários ou dados pessoais.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>
+                    Impacto Digital
+                </h3>
+
+                <p>
+                    Em vez de atacar apenas computadores e sistemas,
+                    o criminoso tenta enganar a vítima psicologicamente,
+                    aproveitando confiança, medo, curiosidade ou distração.
+                    Esse tipo de golpe é muito perigoso porque o ser humano
+                    costuma ser o ponto mais vulnerável da segurança digital.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="funciona">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Como funciona
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="step-number">1</div>
+
+                <div class="icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <h3>
+                    Contato com a vítima
+                </h3>
+
+                <p>
+                    O criminoso entra em contato por e-mail,
+                    WhatsApp, ligação, SMS ou redes sociais
+                    fingindo ser uma empresa, banco ou pessoa conhecida.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="step-number">2</div>
+
+                <div class="icon">
+                    <i class="fa-solid fa-user-secret"></i>
+                </div>
+
+                <h3>
+                    Manipulação psicológica
+                </h3>
+
+                <p>
+                    O golpista cria uma situação de urgência
+                    ou confiança para convencer a vítima
+                    a agir rapidamente, como clicar em links
+                    falsos ou informar senhas.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="step-number">3</div>
+
+                <div class="icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h3>
+                    Roubo de informações
+                </h3>
+
+                <p>
+                    Após enganar a vítima, o criminoso consegue
+                    acessar contas, dados bancários ou instalar
+                    malwares no dispositivo.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXEMPLO REAL -->
+<section id="noticia">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Exemplo ou notícia real
+        </h2>
+
+        <div class="card news-card">
+
+            <span class="news-year">
+                2024
+            </span>
+
+            <h3>
+                Golpe do falso funcionário de banco — decisão do TJ/SP
+            </h3>
+
+            <p>
+                Em 2024, o Tribunal de Justiça de São Paulo condenou um banco
+                após uma cliente perder quase R$ 1 milhão em um golpe de
+                Engenharia Social conhecido como “golpe do falso funcionário”.
+            </p>
+
+            <br>
+
+            <p>
+                A vítima recebeu uma mensagem informando movimentações suspeitas
+                em sua conta. Depois disso, entrou em contato com um suposto
+                funcionário do banco, que já possuía vários dados pessoais dela,
+                fazendo com que o golpe parecesse verdadeiro.
+            </p>
+
+            <br>
+
+            <p>
+                Durante a ligação, os criminosos convenceram a cliente a realizar
+                transferências, empréstimos e operações bancárias acreditando
+                que estava protegendo sua conta. O prejuízo chegou a quase
+                R$ 1 milhão.
+            </p>
+
+            <br>
+
+            <p>
+                O tribunal entendeu que houve falha de segurança do banco
+                por não identificar movimentações fora do perfil da cliente
+                e determinou indenização pelos danos sofridos.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROTEÇÃO -->
+<section id="protecao">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Como se proteger
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+
+                <h3>
+                    Nunca compartilhe senhas
+                </h3>
+
+                <p>
+                    Nunca informe senhas ou códigos por telefone,
+                    mensagem ou e-mail.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+
+                <h3>
+                    Desconfie de urgência
+                </h3>
+
+                <p>
+                    Desconfie de mensagens com urgência exagerada,
+                    ameaças ou pedidos suspeitos.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-link-slash"></i>
+                </div>
+
+                <h3>
+                    Verifique contatos oficiais
+                </h3>
+
+                <p>
+                    Verifique se o site ou contato realmente pertence
+                    à empresa oficial antes de fornecer informações.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-shield-virus"></i>
+                </div>
+
+                <h3>
+                    Autenticação em dois fatores
+                </h3>
+
+                <p>
+                    Ative a autenticação em dois fatores em todas
+                    as contas importantes.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                </div>
+
+                <h3>
+                    Sistema atualizado
+                </h3>
+
+                <p>
+                    Mantenha antivírus e sistema operacional
+                    sempre atualizados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FONTES -->
+<section id="fontes">
+
+    <div class="container sources">
+
+        <h2 class="section-title">
+            Fontes
+        </h2>
+
+        <a href="https://www.kaspersky.com.br/resource-center/definitions/what-is-social-engineering" target="_blank">
+            Kaspersky — O que é Engenharia Social?
+        </a>
+
+        <a href="https://www.migalhas.com.br/quentes/411674/golpe-do-falso-funcionario-tj-sp-condena-banco-por-desvios-de-r-1-mi" target="_blank">
+            Migalhas — Golpe do falso funcionário
+        </a>
+
+        <a href="https://canaltech.com.br/seguranca/o-que-e-engenharia-social/" target="_blank">
+            Canaltech — O que é Engenharia Social
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+       ©Todos os direitos reservados
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+/* =========================================
+   ANIMAÇÃO AO ROLAR
+========================================= */
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+        }
+
+    });
+
+});
+
+cards.forEach(card => {
+
+    card.style.opacity = 0;
+    card.style.transform = "translateY(40px)";
+    card.style.transition = "0.8s ease";
+
+    observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>
